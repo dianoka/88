@@ -109,6 +109,9 @@ test("homes isolate devices and scenarios while invitations grant home-specific 
   child.stderr.on("data",chunk=>{serverError+=chunk;});
   try {
     await waitForServer(child,baseUrl);
+    const pageResponse=await fetch(`${baseUrl}/`);
+    const contentSecurityPolicy=pageResponse.headers.get("content-security-policy")||"";
+    assert.doesNotMatch(contentSecurityPolicy,/upgrade-insecure-requests/i);
     const owner=await createSession(baseUrl,{name:"Owner",email:"owner@example.invalid",password:"owner-password"});
     const guest=await createSession(baseUrl,{name:"Guest",email:"guest@example.invalid",password:"guest-password"});
     assert.equal(owner.user.role,"admin");
