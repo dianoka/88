@@ -1,0 +1,18 @@
+.vk-link-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.vk-link-code {
+  max-width: 520px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .vk-link-actions {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}

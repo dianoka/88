@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211d1e">
+  <title>Crocket Home — управление домом</title>
+  <link rel="stylesheet" href="/style.css?v=20261130-dashboard-performance-v1">
+  <link rel="stylesheet" href="/vk.css?v=1">
+</head>
+<body>
+  <div id="authView" class="auth-screen">
+    <div class="auth-art">
+      <div class="brand large"><span class="brand-icon">⌂</span><span>Crocket<br>Home</span></div>
+      <div class="auth-copy"><p class="eyebrow">УМНЫЙ ДОМ · ПРОСТО И УДОБНО</p><h1>Комфорт начинается<br>с одного касания.</h1><p>Управляйте домом со смартфона: добавляйте устройства, создавайте сценарии и приглашайте близких.</p><a class="auth-community-link" href="https://vk.ru/club243790340" target="_blank" rel="noopener noreferrer">Сообщество и VK-бот <span>↗</span></a></div>
+      <div class="auth-bottom">Твой дом. Твои правила.</div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs"><button class="tab active" data-auth="login">Вход</button><button class="tab" data-auth="register">Регистрация</button></div>
+      <form id="authForm">
+        <h2 id="authTitle">С возвращением</h2><p class="muted" id="authSubtitle">Войди, чтобы продолжить управление домом.</p>
+        <label id="nameWrap" class="field hidden">Имя<input name="name" autocomplete="name" placeholder="Как к тебе обращаться"></label>
+        <label class="field">Email<input name="email" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label class="field">Пароль<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Не менее 8 символов"></label>
+        <button class="primary full" type="submit" id="authSubmit">Войти <span>→</span></button>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
+        <p class="auth-hint" id="authHint">Для каждого аккаунта создаётся отдельный пустой умный дом, где вы будете администратором.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon"><img src="/img/home%20(1).png" alt=""></span><span>Crocket<br>Home</span></div>
+      <nav>
+        <button class="nav-item active" data-page="home"><span><img src="/img/home.png" alt=""></span>Главная</button>
+        <button class="nav-item" data-page="devices"><span><img src="/img/grid.png" alt=""></span>Устройства</button>
+        <button class="nav-item" data-page="scenarios"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 13v6H4V5h6"/></svg></span>Сценарии</button>
+        <button class="nav-item" data-page="notifications"><span><img src="/img/bell.png" alt=""></span>Уведомления</button>
+        <button class="nav-item admin-only hidden" data-page="users"><span><img src="/img/user%20(1).png" alt=""></span>Пользователи</button>
+        <button class="nav-item" data-page="settings"><span><img src="/img/gear.png" alt=""></span>Настройки</button>
+      </nav>
+      <div class="sidebar-actions"><button id="logoutBtn" class="logout"><span aria-hidden="true">↗</span> Выйти</button></div>
+      <div class="sidebar-bottom"><span class="online-dot"></span>Система активна</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar page-topbar"><div><p class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</p><h1 id="pageTitle">Доброе утро!</h1><p class="muted" id="pageSubtitle">Ваш дом под контролем.</p></div><div class="topbar-right"><label id="homeSwitcherWrap" class="home-switcher hidden">Активный дом<select id="homeSwitcher" aria-label="Выбрать умный дом"></select></label><div class="profile"><button class="icon-button" data-page="notifications" aria-label="Уведомления"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button><div class="avatar" id="avatar">U</div><div><b id="profileName">Пользователь</b><small id="profileRole">Пользователь</small></div></div></div></header>
+
+      <section id="homePage" class="page">
+        <div class="dashboard-hero">
+          <div class="hero-greeting"><h2 id="homeGreeting">Доброе утро!</h2><p><span id="dashboardUpdatedAt">Состояние дома обновлено · загружаем данные</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></p></div>
+          <div class="hero-actions"><button class="hero-icon-button" data-page="notifications" aria-label="Уведомления"><img src="/img/bell.png" alt=""><i></i></button><button class="hero-icon-button" data-page="settings" aria-label="Профиль"><img src="/img/user%20(1).png" alt=""></button></div>
+          <div class="hero-metrics">
+            <article class="hero-metric"><div class="metric-heading"><img src="/img/thermo%20(1).png" alt=""><strong id="homeTemperature">—</strong></div><small id="homeThermostatRoom">Нет данных термостата</small><svg class="metric-wave" viewBox="0 0 140 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22c18 0 14-13 30-12s14 13 32 10 20-12 35-8 20 6 28 1 10-9 14-7"/></svg></article>
+            <article class="hero-metric"><div class="metric-heading"><img src="/img/lamp.png" alt=""><strong id="homeLightStatus">—</strong></div><small id="homeLightRoom">Нет данных освещения</small><svg class="metric-wave blue-wave" viewBox="0 0 140 30" preserveAspectRatio="none" aria-hidden="true"><path d="M1 22c18 0 14-13 30-12s14 13 32 10 20-12 35-8 20 6 28 1 10-9 14-7"/></svg></article>
+            <article class="hero-metric home-status"><div class="metric-heading"><img src="/img/home%20(2).png" alt=""></div><strong id="homeSecurityTitle">—</strong><small id="homeSecuritySubtitle">Состояние охраны</small></article>
+          </div>
+          <button class="new-notice" data-page="notifications"><span>›</span>Все события дома</button>
+        </div>
+        <div class="home-lower">
+          <section class="home-devices-section">
+            <div class="section-heading"><div><h2>Устройства</h2></div><div class="home-device-heading-actions"><button type="button" class="home-add-device-button" id="homeAddDeviceBtn">＋ Добавить устройство</button><button class="text-button" data-page="devices">Все устройства →</button></div></div>
+            <div id="homeDevices" class="device-grid compact"></div>
+          </section>
+          <section class="home-activity-section">
+            <div class="section-heading"><div><h2>Активность</h2></div><button class="text-button" data-page="notifications">Все события →</button></div>
+            <div id="homeActivity" class="activity-list"></div>
+          </section>
+        </div>
+        <section class="home-community-card">
+          <div class="community-mark" aria-hidden="true">⌂</div>
+          <div class="home-community-copy">
+            <p class="eyebrow">CROCKET HOME · СООБЩЕСТВО</p>
+            <h2>Ваш дом всегда под рукой</h2>
+            <p id="communityDescription">Привяжите VK к боту сообщества, чтобы управлять домом с телефона и получать уведомления. Приглашайте близких после регистрации.</p>
+          </div>
+          <div class="home-community-actions">
+            <button type="button" class="scenario-secondary-button hidden" id="homeInviteFamily" data-page="users">Пригласить семью</button>
+            <a class="community-link" href="https://vk.ru/club243790340" target="_blank" rel="noopener noreferrer">Сообщество и VK-бот <span>↗</span></a>
+          </div>
+        </section>
+        <span id="onlineCount" class="hidden" aria-hidden="true"></span>
+      </section>
+
+      <section id="devicesPage" class="page hidden">
+        <div class="device-hero">
+          <div class="device-hero-rail" aria-hidden="true"></div>
+          <div class="device-hero-copy">
+            <button class="device-back" data-page="home"><span>‹</span> Главная</button>
+            <h2>Умный дом<br>под контролем</h2>
+            <p>Управляйте устройствами<br>и создавайте сценарии</p>
+            <nav class="device-page-links" aria-label="Быстрые переходы">
+              <button type="button" data-page="scenarios">Сценарии</button>
+              <button type="button" data-page="notifications">Активность</button>
+              <button type="button" data-page="settings">Настройки</button>
+            </nav>
+          </div>
+          <div class="device-hero-art"><img src="/img/devices-hero.png" alt="Робот-пылесос в современном интерьере"></div>
+        </div>
+        <div class="device-browser">
+          <div class="device-filters" aria-label="Категории устройств">
+            <div class="filters">
+              <button class="filter active" data-category="all">Все</button>
+              <button class="filter" data-category="lighting">Освещение</button>
+              <button class="filter" data-category="climate">Климат</button>
+              <button class="filter" data-category="security">Безопасность</button>
+              <button class="filter" data-category="entertainment">Развлечения</button>
+              <button class="filter" data-category="power">Энергопитание</button>
+              <button class="filter" data-category="cleaning">Уборка</button>
+            </div>
+            <div class="device-toolbar-actions"><span class="soft-pill" id="deviceTotal">0 устройств</span><button type="button" class="create-scenario-button device-add-button" id="addDeviceBtn"><span>+</span>Добавить устройство</button></div>
+          </div>
+          <div class="devices-layout">
+            <div id="allDevices" class="device-grid device-catalog"></div>
+            <aside id="deviceDetail" class="device-detail" aria-live="polite"></aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="scenariosPage" class="page hidden">
+        <header class="scenarios-header">
+          <div>
+            <h2>Сценарии</h2>
+            <p>Автоматизируйте дом под себя</p>
+          </div>
+          <button type="button" class="create-scenario-button" id="createScenarioBtn"><span>+</span>Создать сценарий</button>
+        </header>
+        <div class="scenario-toolbar">
+          <label class="scenario-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="scenarioSearch" type="search" placeholder="Найти сценарий" aria-label="Поиск сценариев">
+          </label>
+          <select id="scenarioStatusFilter" aria-label="Фильтр сценариев">
+            <option value="all">Все сценарии</option>
+            <option value="active">Активные</option>
+            <option value="inactive">Выключенные</option>
+          </select>
+        </div>
+        <div id="scenarioGrid" class="scenario-grid"></div>
+        <section class="scenario-conditions" aria-labelledby="scenarioConditionsTitle">
+          <div class="scenario-conditions-heading">
+            <h3 id="scenarioConditionsTitle">Условия и действия</h3>
+            <button type="button" class="condition-add-icon" id="editSelectedScenario" aria-label="Редактировать выбранный сценарий">✎</button>
+          </div>
+          <div class="scenario-condition-card" id="selectedScenarioSummary">
+            <p class="empty">Выберите сценарий, чтобы посмотреть его правила.</p>
+          </div>
+        </section>
+        <dialog id="scenarioDialog" class="scenario-dialog">
+          <form id="scenarioForm">
+            <div class="scenario-dialog-heading">
+              <h3 id="scenarioDialogTitle">Новый сценарий</h3>
+              <button type="button" id="closeScenarioDialog" aria-label="Закрыть">×</button>
+            </div>
+            <div class="scenario-form-grid">
+              <label>Название<input name="name" required minlength="2" maxlength="60" autocomplete="off"></label>
+              <label>Описание<textarea name="description" required minlength="2" maxlength="160" rows="2"></textarea></label>
+              <label>Иконка
+                <span class="scenario-icon-picker">
+                  <select name="icon">
+                    <option value="sunrise">Рассвет</option>
+                    <option value="moon">Луна</option>
+                    <option value="home">Дом</option>
+                    <option value="star">Звезда</option>
+                    <option value="shield">Защита</option>
+                  </select>
+                  <span id="scenarioIconPreview" class="scenario-icon-preview" aria-hidden="true"></span>
+                </span>
+              </label>
+              <label>Комната
+                <select name="room" id="scenarioRoom"></select>
+              </label>
+            </div>
+            <section class="scenario-builder-section" aria-labelledby="scenarioConditionEditorTitle">
+              <div class="scenario-builder-heading">
+                <div><h4 id="scenarioConditionEditorTitle">Условия запуска</h4><p>Когда сценарий должен сработать</p></div>
+                <label class="logic-select">Связать
+                  <select name="conditionLogic"><option value="AND">И</option><option value="OR">ИЛИ</option></select>
+                </label>
+              </div>
+              <div id="conditionsEditor" class="scenario-editor-list"></div>
+              <button type="button" class="builder-add-button" id="addConditionRow">+ Добавить условие</button>
+            </section>
+            <section class="scenario-builder-section" aria-labelledby="scenarioActionEditorTitle">
+              <div class="scenario-builder-heading">
+                <div><h4 id="scenarioActionEditorTitle">Действия</h4><p>Выполняются последовательно</p></div>
+              </div>
+              <div id="actionsEditor" class="scenario-editor-list"></div>
+              <button type="button" class="builder-add-button" id="addActionRow">+ Добавить действие</button>
+            </section>
+            <p id="scenarioFormMessage" role="status"></p>
+            <div class="scenario-dialog-actions">
+              <button type="button" class="scenario-secondary-button" id="cancelScenarioDialog">Отмена</button>
+              <button type="submit" class="create-scenario-button" id="saveScenarioButton">Сохранить</button>
+            </div>
+          </form>
+        </dialog>
+        <dialog id="scenarioDetailsDialog" class="scenario-dialog scenario-info-dialog">
+          <div class="scenario-dialog-heading"><h3 id="scenarioDetailsTitle">Сценарий</h3><button type="button" data-close-dialog="scenarioDetailsDialog" aria-label="Закрыть">×</button></div>
+          <div id="scenarioDetailsContent"></div>
+          <div class="scenario-dialog-actions" id="scenarioDetailsActions"></div>
+        </dialog>
+        <dialog id="executionHistoryDialog" class="scenario-dialog scenario-info-dialog">
+          <div class="scenario-dialog-heading"><h3>История запусков</h3><button type="button" data-close-dialog="executionHistoryDialog" aria-label="Закрыть">×</button></div>
+          <div id="executionHistoryContent"></div>
+        </dialog>
+        <dialog id="executionDetailDialog" class="scenario-dialog scenario-info-dialog">
+          <div class="scenario-dialog-heading"><h3>Подробности запуска</h3><button type="button" data-close-dialog="executionDetailDialog" aria-label="Закрыть">×</button></div>
+          <div id="executionDetailContent"></div>
+        </dialog>
+      </section>
+
+      <section id="notificationsPage" class="page hidden">
+        <div class="page-intro"><div><h2>Уведомления</h2><p class="muted">История событий вашего умного дома</p></div></div>
+        <div id="allActivity" class="activity-list large-list"></div>
+      </section>
+
+      <section id="usersPage" class="page hidden">
+        <div class="page-intro"><div><h2>Участники дома</h2><p class="muted">Управление доступом к выбранному умному дому</p></div></div>
+        <section class="household-invite-card">
+          <div><h3>Пригласить в этот дом</h3><p class="muted">Ссылка одноразовая и действует 7 дней. Приглашённый войдёт или зарегистрируется под своим аккаунтом и получит роль пользователя или наблюдателя, но не администратора.</p></div>
+          <form id="homeInviteForm">
+            <label>Роль участника<select id="homeInviteRole"><option value="user">Пользователь</option><option value="observer">Наблюдатель</option></select></label>
+            <button type="submit" class="create-scenario-button">Создать ссылку</button>
+          </form>
+          <div id="homeInviteResult" class="invite-result hidden">
+            <label>Ссылка-приглашение<input id="homeInviteLink" type="text" readonly></label>
+            <button type="button" class="scenario-secondary-button" id="copyHomeInvite">Скопировать ссылку</button>
+          </div>
+        </section>
+        <div id="usersList" class="users-list"></div>
+      </section>
+
+      <section id="settingsPage" class="page hidden">
+        <div class="page-intro"><div><h2>Настройки</h2><p class="muted">Персонализация и параметры аккаунта</p></div></div>
+        <div class="settings-card"><div class="settings-row"><div><b>Аккаунт</b><p class="muted">Данные текущего пользователя</p></div><span id="settingsEmail"></span></div><div class="settings-row"><div><b>Роль в доме</b><p class="muted">Уровень доступа в выбранном доме</p></div><span id="settingsRole" class="soft-pill"></span></div><div class="settings-row"><div><b>VK бот</b><p id="vkLinkStatus" class="muted">Проверяем подключение…</p><p id="vkLinkCode" class="vk-link-code" aria-live="polite"></p></div><div class="vk-link-actions"><button type="button" class="create-scenario-button" id="createVkLinkCode">Создать код</button><button type="button" class="scenario-secondary-button hidden" id="unlinkVkAccount">Отвязать VK</button></div></div><div class="settings-row"><div><b>Безопасность</b><p class="muted">Сессия защищена HttpOnly cookie и CSRF-токеном</p></div><span class="security-label">Защищено ✓</span></div></div>
+      </section>
+      <footer>Crocket Home <span>·</span> Управляй. Контролируй. Живи комфортно.</footer>
+    </main>
+  </div>
+  <dialog id="deviceDialog" class="scenario-dialog device-dialog">
+    <form id="deviceForm">
+      <div class="scenario-dialog-heading"><h3>Добавить устройство</h3><button type="button" id="closeDeviceDialog" aria-label="Закрыть">×</button></div>
+      <div class="scenario-form-grid">
+        <label>Название<input name="name" required minlength="2" maxlength="60" placeholder="Например, Торшер"></label>
+        <label>Тип
+          <select name="type">
+            <option value="light">Лампа</option><option value="thermostat">Термостат</option>
+            <option value="camera">Камера</option><option value="lock">Замок</option>
+            <option value="speaker">Колонка</option><option value="motion">Датчик движения</option>
+            <option value="sensor">Датчик двери</option><option value="cleaner">Робот-пылесос</option>
+          </select>
+        </label>
+        <label>Комната
+          <select name="room" id="deviceRoomSelect">
+            <option value="Кухня">Кухня</option><option value="Гостиная">Гостиная</option>
+            <option value="Спальня">Спальня</option><option value="Ванная">Ванная</option>
+            <option value="Прихожая">Прихожая</option><option value="Детская">Детская</option>
+            <option value="Кабинет">Кабинет</option><option value="custom">Другое…</option>
+          </select>
+        </label>
+        <label id="customDeviceRoomWrap" class="hidden">Название комнаты
+          <input name="customRoom" id="customDeviceRoom" minlength="1" maxlength="80" placeholder="Например, Балкон">
+        </label>
+      </div>
+      <p id="deviceFormMessage" role="status"></p>
+      <div class="scenario-dialog-actions"><button type="button" class="scenario-secondary-button" id="cancelDeviceDialog">Отмена</button><button type="submit" class="create-scenario-button">Добавить</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="confirmDialog" class="scenario-dialog confirm-dialog" aria-labelledby="confirmDialogTitle" aria-describedby="confirmDialogMessage">
+    <div class="scenario-dialog-heading"><h3 id="confirmDialogTitle">Подтвердите действие</h3><button type="button" id="confirmDialogClose" aria-label="Закрыть">×</button></div>
+    <p id="confirmDialogMessage" class="confirm-dialog-message"></p>
+    <div class="scenario-dialog-actions">
+      <button type="button" class="scenario-secondary-button" id="confirmDialogCancel">Отмена</button>
+      <button type="button" class="scenario-danger-button" id="confirmDialogConfirm">Удалить</button>
+    </div>
+  </dialog>
+  <dialog id="activityDetailDialog" class="scenario-dialog scenario-info-dialog">
+    <div class="scenario-dialog-heading"><h3>Событие</h3><button type="button" data-close-dialog="activityDetailDialog" aria-label="Закрыть">×</button></div>
+    <div id="activityDetailContent"></div>
+  </dialog>
+  <script src="/app.js?v=dashboard-performance-v1"></script>
+</body>
+</html>
