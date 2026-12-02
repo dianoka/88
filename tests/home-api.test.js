@@ -109,6 +109,8 @@ test("homes isolate devices and scenarios while invitations grant home-specific 
   child.stderr.on("data",chunk=>{serverError+=chunk;});
   try {
     await waitForServer(child,baseUrl);
+    const httpCsrfResponse=await fetch(`${baseUrl}/api/csrf`);
+    assert.doesNotMatch(httpCsrfResponse.headers.get("set-cookie")||"",/;\s*secure/i);
     const pageResponse=await fetch(`${baseUrl}/`);
     const contentSecurityPolicy=pageResponse.headers.get("content-security-policy")||"";
     assert.doesNotMatch(contentSecurityPolicy,/upgrade-insecure-requests/i);

@@ -53,7 +53,7 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: "strict",
-    secure: isProduction,
+    secure: isProduction ? "auto" : false,
     maxAge: 1000 * 60 * 60 * 8
   }
 }));
