@@ -17,6 +17,7 @@ const { userError } = require("./integrations/vk/errors");
 
 const app = express();
 const SQLiteStore = SQLiteStoreFactory(session);
+const HOST = process.env.HOST || "0.0.0.0";
 const PORT = process.env.PORT || 3000;
 const isProduction = process.env.NODE_ENV === "production";
 app.set("trust proxy",isProduction ? 1 : "loopback");
@@ -1788,4 +1789,4 @@ app.use("/img", express.static(path.join(__dirname, "img")));
 app.use(express.static(path.join(__dirname, "public")));
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
-app.listen(PORT, () => console.log(`Crocket Home запущен: http://localhost:${PORT}`));
+app.listen(PORT, HOST, () => console.log(`Crocket Home слушает ${HOST}:${PORT}`));

@@ -22,6 +22,31 @@
 
 База данных и сессии SQLite автоматически создаются в папке `data/`.
 
+## Запуск на учебной Ubuntu-ВМ
+Приложение использует один Express-сервер для сайта и API. Для указанной ВМ настройте `HOST=0.0.0.0` и `PORT=8080`: порт ВМ `8080` доступен по адресу `http://192.168.145.6:19029`. API уже находится на том же сервере по путям `/api/...`; отдельный API-порт в приложении не требуется.
+
+Чтобы сайт был доступен по адресу `http://192.168.145.6:18029` (порт ВМ `80`), настройте Nginx на проксирование `127.0.0.1:8080` на порт `80`. Пример конфигурации:
+
+```nginx
+server {
+    listen 80;
+    server_name _;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_buffering off;
+        proxy_read_timeout 1h;
+    }
+}
+```
+
+Для production задайте `NODE_ENV=production` и уникальный `SESSION_SECRET` длиной не менее 32 символов. Проект в текущем виде использует SQLite; установленный PostgreSQL приложением не используется.
+
 ## Подключение VK Callback API
 Интеграция использует тот же SQLite-файл с пользователями, устройствами и сценариями сайта. Без настроек VK сайт продолжает работать как обычно; токен не хранится в базе и не должен передаваться в чат или коммититься.
 
